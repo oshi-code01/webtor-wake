@@ -9,7 +9,7 @@ let ackAt = 0;
 const page = `<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>正在唤醒学习站</title></head>
 <body style="font-family:sans-serif;background:#0b0e14;color:#e6e6e6;text-align:center;padding-top:16vh">
 <h2>正在唤醒学习站…</h2>
-<p id="msg">箱子启动中，通常 1 分钟左右，请稍候。</p>
+<p id="msg">箱子启动中，通常 2–3 分钟，请稍候。</p>
 <p><a href="${FALLBACK}" style="color:#7cc7ff">备用入口（Tailscale，慢）</a></p>
 <script>
 async function poll(){
@@ -22,7 +22,7 @@ async function poll(){
 }
 poll();
 setInterval(()=>{ fetch('/wake/${TOKEN}').catch(()=>{}); }, 45000);
-setTimeout(()=>{document.getElementById('msg').textContent='还在启动中，再等一会儿…如果超过 3 分钟没反应，把这个页面关掉重新打开一次。';}, 130000);
+setTimeout(()=>{document.getElementById('msg').textContent='还在启动中，再等一会儿…如果超过 5 分钟没反应，把这个页面关掉重新打开一次。';}, 200000);
 </script>
 </body></html>`;
 function json(res, obj) { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(obj)); }
@@ -32,7 +32,7 @@ const server = http.createServer((req, res) => {
   const authed = TOKEN && parts[1] === TOKEN;
   if (!authed) { res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('not found'); return; }
   if (parts[0] === 'wake') {
-    knocked = true; knockedAt = Date.now();
+    if (!knocked) { knocked = true; knockedAt = Date.now(); }
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(page);
   } else if (parts[0] === 'poll') {
