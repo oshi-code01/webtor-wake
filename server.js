@@ -18,7 +18,7 @@ async function poll(){
     const d = await r.json();
     if(d.state==='ready' && d.target){ location.href = d.target; return; }
   }catch(e){}
-  setTimeout(poll, 4000);
+  setTimeout(poll, 2000);
 }
 poll();
 setInterval(()=>{ fetch('/wake/${TOKEN}').catch(()=>{}); }, 45000);
