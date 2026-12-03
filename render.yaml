@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: webtor-wake
+    env: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
